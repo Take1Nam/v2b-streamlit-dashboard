@@ -1,0 +1,63 @@
+# Task5 COMFORT+ECON 경제성·쾌적성 가정 (run_task5.py가 실제 파싱). 전부 [가정], SYNTHETIC.
+# 실제 견적 아님. CAPEX·OPEX·할인율을 low/base/high로 분리(추적 가능). 기준연도 2026.
+version: task5_econ_v01_SYNTHETIC
+seed: 20260810
+base_year: 2026
+analysis_years: 10
+data_status: SYNTHETIC_PRE_FEASIBILITY
+
+discount_rate:            # NPV 할인율
+  low: 0.03
+  base: 0.045
+  high: 0.06
+
+# CAPEX (원). 포함범위: 장비+PCS+EMS+배선+전기·소방공사+설계+예비비.
+# [가정] 현실 범위 가상 가정. 실제 견적·특정 제품가·나라장터 조회가 아님(URL·품목·조회일 없음).
+# hardware(=충전기/ESS시스템)와 bos(부대공사)를 분리 → 교체비용은 hardware분만 반영.
+capex:
+  V2B:                    # 양방향 충전기 6대(6포트) 기준
+    charger_count: 6
+    charger_unit_krw:   {low: 4000000, base: 6500000, high: 9000000}   # [가정] 현실 범위 가상 가정(양방향충전기 단가)
+    bos_krw:            {low: 5000000, base: 12000000, high: 22000000}  # EMS·배선·전기/소방·설계·예비비 [가정]
+  V2B_COMFORT:           # 동일 충전기 사용(운영모드 차이) → V2B와 동일 CAPEX
+    same_as: V2B
+  FIXED_ESS_50:          # 50kW / 200kWh
+    system_krw_per_kwh: {low: 400000, base: 550000, high: 700000}      # [가정] 현실 범위 가상 가정(LFP 배터리+PCS)
+    energy_kwh: 200
+    bos_krw:            {low: 10000000, base: 22000000, high: 38000000} # 소방·공조·구조·설계·예비비 [가정]
+  FIXED_ESS_100:         # 100kW / 400kWh
+    system_krw_per_kwh: {low: 400000, base: 550000, high: 700000}       # [가정] 현실 범위 가상 가정(LFP 배터리+PCS)
+    energy_kwh: 400
+    bos_krw:            {low: 16000000, base: 34000000, high: 55000000}
+
+# 연 OPEX (원). 열화비·충전손실은 Task4 net에 이미 포함되므로 여기서 중복 계상하지 않음.
+opex_annual:
+  maintenance_rate_of_capex: {low: 0.015, base: 0.020, high: 0.030}
+  comms_metering_krw:        {low: 600000, base: 1200000, high: 2000000}
+
+# 교체/잔존 (R05-03 반영)
+# 핵심 하드웨어(ESS=배터리+PCS, V2B=양방향충전기) 수명연도. 수명 < 분석기간이면 해당 연도에 교체비 유출.
+# 교체비 = hardware CAPEX(부대공사 bos 제외) × 밴드별 비율. 잔존가치는 기간말 CAPEX 대비율(별도 유입).
+# 중복 방지: 교체비는 해당연도 1회 유출(hardware분만), 잔존가치는 기간말 1회 유입 — 항목·시점이 달라 중복 아님.
+replacement:
+  apply_replacement_cost: true
+  replaced_component: hardware_excl_bos          # 교체 대상 = hardware(부대공사 제외)
+  hardware_replacement_year: {low: 12, base: 10, high: 8}   # 수명연도(밴드별). 분석기간(10) 미만이면 교체 발생
+  replacement_cost_rate_of_hardware: {low: 1.0, base: 1.0, high: 1.0}  # 교체 시 hardware 전액 재투자 [가정]
+  residual_value_rate:      {low: 0.10, base: 0.05, high: 0.00}   # 기간말 잔존가치율(CAPEX 대비)
+
+# 밴드 정의(민감도): optimistic=저CAPEX·저OPEX·저할인, conservative=고CAPEX·고OPEX·고할인
+band_map:
+  optimistic: low
+  base: base
+  conservative: high
+
+# 법정 ESS 인정 편익: 공식 근거 없음 → 0원 고정
+legal_ess_recognition_benefit_krw: 0
+
+# 쾌적성(Task4 정의 그대로): 여름 92일 × 30분, HVAC 22.2kW. 생산성·만족도 미실측 → 금액 미합산.
+comfort:
+  event_days: 92
+  event_minutes_per_day: 30
+  hvac_boost_kw: 22.2
+  monetize_productivity: false

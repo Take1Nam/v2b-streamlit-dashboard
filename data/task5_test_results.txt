@@ -1,0 +1,6 @@
+Task5 COMFORT+ECON 자동검증 (pytest)
+result: 13 passed / 0 failed / 0 error
+reproduce: python src/run_task5.py  ;  python -m pytest -q tests
+covers: 엄격입력해시·검산·V2B0kW불변·밴드·NPV정확현금흐름·교체비반영·발표추적누락0·source실재·표지
+data_status: SYNTHETIC_PRE_FEASIBILITY
+checked: 2026-08-11T09:30:00+09:00

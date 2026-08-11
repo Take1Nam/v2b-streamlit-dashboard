@@ -1,0 +1,9 @@
+gate_id,requirement,status,evidence
+R05-01,최종패키지 경로 독립성·엄격 입력검증·누락 입력 포함,PASS,"Task4·5 상위경로 자동탐색 + --input-root/--task4-root; 다른 위치(_work→project root)에서 exit 0 재현; Task5 exp=='' 관대조건 제거→매니페스트 미등록/불일치/파일누락 즉시 실패; 03_MISSING_APPROVED_INPUT의 load_handoff_to_opt_DUMMY.csv(SHA 369881E7…) Task2 results에 포함; 입력 매니페스트 실제경로 재생성(input_acceptance 4/4 MATCH, Task4 input_manifest 5/5)"
+R05-02,전체 재현 테스트(Task4·5),PASS,"Task4 run_optimization exit 0 + pytest 32/32; Task5 run_task5 exit 0 + pytest 13/13; 실제 로그 _REWORK_LOGS/task4_run.log·task4_pytest.log·task5_run.log·task5_pytest.log 및 각 results/test_results.txt"
+R05-03,교체비용·잔존가치 NPV,PASS,"하드웨어 수명<분석기간(conservative 8년) 밴드만 8년차 교체비 유출 반영; base(10)/optimistic(12)은 교체 없음; 잔존가치는 기간말 별도 유입(항목·시점 상이→중복·누락 없음); NPV를 저장 정수 현금흐름으로 정확 재계산하는 테스트(test_npv_exact_cashflow)·교체반영 검증(test_replacement_cost_reflected)"
+R05-04,CAPEX·OPEX 근거/가정 표지,PASS,"URL·품목·조회일 없음 → '현실범위 가상 가정 [가정]' 표기, OPEN_PROXY·나라장터·특정제품가 라벨 제거(source_ledger.csv·assumptions.csv·task5_config.yaml)"
+R05-05,발표 숫자 추적 100%,PASS,"presentation_number_trace.csv 165행 — 시나리오별 CAPEX/hardware/BOS/OPEX/운영순편익/연순현금/할인율/교체연도/교체비/잔존/NPV/회수(전 밴드 low·base·high) + comfort 92일·30분·22.2kW·추가요금·피크제약 + 헤드라인 피크·절감·순편익; 상대경로·열·행/필터·수식·증거상태·허용/금지표현·문서출처 등록; 누락검증·source실재 테스트(test_trace_no_missing, test_trace_sources_exist)"
+R05-06,README 금지·과장 표현,PASS,"10테스트 PASS→13테스트 PASS; 설치공간 0㎡→기존 주차면 활용 가능성·추가 필요공간 미확정; 출차 SOC 100%→출발 목표 SOC 충족률 100%(목표 75%, 가상 시나리오); 실제 기관 검증형 문장 정정(00_먼저읽어_README.md, Task5 README/risks)"
+R05-07,매니페스트·PM 인계,PASS,"Task5 output_manifest_sha256.csv=file,size_bytes,rows,sha256,data_status; 전체 루트 PACKAGE_MANIFEST_SHA256_v02.csv 신규(캐시·pyc 제외); PM 상태판(role_status_board.csv·synthetic_pre_feasibility_gate SPF11·final_release_checklist)=PM_FINAL_REVIEW_REQUESTED로 제출(임의 승인 아님)"
+R05-08,PM 최종 재검수 요청,PM_FINAL_REVIEW_REQUESTED,"R05-01~07 전 게이트 PASS 후 PM 최종검수 요청 상태로 제출. 자체 PASS/최종승인 처리하지 않음"

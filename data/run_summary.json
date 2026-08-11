@@ -1,0 +1,15 @@
+{
+  "task4_root_relative": "../Task4_OPT_APPROVED/04_OPT_BATTERY_OUTPUT",
+  "hash_ok": true,
+  "reconciliation_ok": true,
+  "final_status": "READY_SYNTHETIC_PRE_FEASIBILITY",
+  "replacement_cost_applied": true,
+  "analysis_years": 10,
+  "V2B_peak_reduction_kw": 0.0,
+  "V2B_operational_net_krw": 507517,
+  "V2B_base_npv_10yr": -62908380,
+  "V2B_base_payback": "N/A_NOT_RECOVERABLE",
+  "any_scenario_recoverable_in_10yr": false,
+  "trace_rows": 165,
+  "pm_submission": "PM_FINAL_REVIEW_REQUESTED"
+}

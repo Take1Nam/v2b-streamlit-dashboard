@@ -1,0 +1,5 @@
+Task4 OPT+BATTERY 자동검증 (pytest)
+result: 32 passed / 0 failed / 0 error
+reproduce: python src/run_optimization.py --input-root <package root>  ;  python -m pytest -q tests
+data_status: SYNTHETIC_PRE_FEASIBILITY
+checked: 2026-08-11T09:30:00+09:00

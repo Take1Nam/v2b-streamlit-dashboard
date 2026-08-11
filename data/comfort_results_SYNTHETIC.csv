@@ -1,0 +1,10 @@
+﻿item,value,unit,evidence_status,note
+event_definition,여름 92일×30분/일 (184슬롯),-,[확정],START_HERE·Task4 정의
+event_days,92,일,[확정],여름 6~8월
+event_minutes_per_day,30,분,[확정],1일 1이벤트
+hvac_boost_kw,22.2,kW,[가정],config/Task4
+hvac_boost_kwh_total,1021.2,kWh,[관측],Task4 summary
+comfort_peak_constraint_met,True,-,[관측],계통피크 BASE 이하 유지
+comfort_extra_bill_vs_v2b_krw,691013,원,[관측],쾌적성 위해 포기한 절감(연)
+comfort_net_benefit_krw,-232332,원,[관측],Task4 net(음수)
+productivity_satisfaction_benefit,미실측,원,[미확인],실내 실측 없음 → 금액 미합산
